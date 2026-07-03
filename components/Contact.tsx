@@ -16,7 +16,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export default function Contact(): JSX.Element {
+export default function Contact() {
   return (
     <section
       id="contact"

@@ -17,7 +17,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export default function Commission(): JSX.Element {
+export default function Commission() {
   return (
     <section
       aria-label="Commission"

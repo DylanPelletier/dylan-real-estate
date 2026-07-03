@@ -19,7 +19,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export default function Hero(): JSX.Element {
+export default function Hero() {
   const scrollToContact = () => {
     const contactEl = document.querySelector('[aria-label="Contact"]');
     if (contactEl) {

@@ -17,7 +17,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export default function About(): JSX.Element {
+export default function About() {
   return (
     <section
       aria-label="About"

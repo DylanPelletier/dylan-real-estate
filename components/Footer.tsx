@@ -16,7 +16,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export default function Footer(): JSX.Element {
+export default function Footer() {
   return (
     <footer aria-label="Footer" className={`bg-[#181818] text-[#F7F4EE] ${inter.className}`}>
       <div className="mx-auto w-full max-w-[1100px] px-6">
