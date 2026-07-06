@@ -80,7 +80,7 @@ export default function Hero() {
           <div className="order-1 flex items-start justify-center lg:order-2">
             <div className="relative w-[280px] max-w-[45vw] sm:w-[340px] lg:w-[440px]">
               <Image
-                src="/headshot1.jpg"
+                src="/dylanpelletier.ca.jpg"
                 alt="Dylan Pelletier headshot"
                 width={840}
                 height={840}

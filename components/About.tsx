@@ -29,7 +29,7 @@ export default function About() {
             <div className="mx-auto max-w-md overflow-hidden rounded-lg shadow-md lg:max-w-full">
               <RevealOnScroll>
                 <Image
-                  src="/about%20me.jpg"
+                  src="/choosethis.jpg"
                   alt="Dylan Pelletier"
                   width={1200}
                   height={1200}

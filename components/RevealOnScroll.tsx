@@ -21,7 +21,15 @@ export default function RevealOnScroll({
       return;
     }
 
-    const onIntersect: IntersectionObserverCallback = (entries) => {
+    // If IntersectionObserver isn't supported or fails to fire (some Safari
+    // desktop edge-cases with layout and Next/Image), fall back to revealing
+    // the element after a short timeout so content isn't left hidden.
+    if (typeof window.IntersectionObserver === "undefined") {
+      el.classList.add("visible");
+      return;
+    }
+
+    const onIntersect: IntersectionObserverCallback = (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const node = entry.target as HTMLElement;
@@ -35,7 +43,17 @@ export default function RevealOnScroll({
     const observer = new IntersectionObserver(onIntersect, { threshold: 0.12 });
     observer.observe(el);
 
-    return () => observer.disconnect();
+    const fallback = window.setTimeout(() => {
+      if (!el.classList.contains("visible")) {
+        el.style.transitionDelay = `${delay}ms`;
+        el.classList.add("visible");
+      }
+    }, 700);
+
+    return () => {
+      window.clearTimeout(fallback);
+      observer.disconnect();
+    };
   }, [delay]);
 
   return (
